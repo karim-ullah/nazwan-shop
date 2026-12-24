@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-const CartPageHeader = () => {
+const CartPageHeader = ({ cartQty }: { cartQty: number }) => {
   return (
     <div>
       <p>
@@ -10,12 +10,13 @@ const CartPageHeader = () => {
       <div className="flex-between mt-6">
         <div>
           <h3 className="mb-1 font-cormorantGaramond">Your Bag</h3>
-          <p>2 thoughtfully chosen essentials</p>
+          <p>{cartQty} thoughtfully chosen essentials</p>
         </div>
         <div>
           <Link href={"/shop"}>
-            
-            <p className="flex gap-1 items-center">Continue shopping <ArrowRight size={14}/></p>
+            <p className="flex gap-1 items-center">
+              Continue shopping <ArrowRight size={14} />
+            </p>
           </Link>
         </div>
       </div>

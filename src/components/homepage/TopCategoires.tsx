@@ -10,12 +10,12 @@ const TopCategories = () => {
     { id: 6, name: "Automotive", image: "https://via.placeholder.com/150" },
   ];
   return (
-    <section>
+    <section className="mb-10">
       <h3 className="text-lg font-semibold font-inter text-center uppercase">
         Top Categories
       </h3>
 
-      <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 mt-5">
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mt-5">
         {categories.map((category) => (
           <div
             key={category.id}

@@ -1,32 +1,39 @@
 "use server";
 
-import { cartItems} from "../products";
+import { cartItemsType, productType } from "@/types";
+import { cartItems } from "../products";
 
-export const addItemToCart = async (product: any, qty = 1) => {
-  console.log(product, 'wanting product')
+type cartResponse = {
+  success: boolean;
+  message: string;
+  cartItems?: cartItemsType;
+};
 
-  const productId = product.id;
+export const addItemToCart = async (
+  product: productType,
+  qty: number = 1,
+): Promise<cartResponse> => {
+  console.log(product, "wanting product");
+
   // console.log(product, typeof productId)
-  if (typeof productId !== "number" || qty > 1) {
+  // if (qty > 1) {
+  //   return {
+  //     success: false,
+  //     message: "Invalid Input",
+  //   };
+  // }
+
+  const isExist = cartItems.some((item) => item.id === product.id);
+  if (isExist) {
     return {
       success: false,
-      message: "Invalid Input",
+      message: "Already added",
     };
   }
 
-  const isExist = cartItems.some(item => item.id === productId)
-  if(isExist){
-    return {
-        success: false,
-        message: 'Already added'
-    }
-  }
+  const updateCart = [...cartItems, { ...product }];
 
-
-   const updateCart = [...cartItems, {...product}]
-  
-
-  console.log(updateCart)
+  // console.log(updateCart);
 
   return {
     success: true,

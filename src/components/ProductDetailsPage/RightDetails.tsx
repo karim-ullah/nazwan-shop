@@ -7,29 +7,41 @@ import { Button } from "../ui/button";
 import { addItemToCart } from "@/lib/actions/cart.actions";
 import { useRouter } from "next/navigation";
 import { productType } from "@/types";
+import useCartStore from "@/stores/cartStore";
+import { toast } from "react-toastify";
 
-const RightDetails = ({ product }: {product: productType}) => {
+const RightDetails = ({ product }: { product: productType }) => {
   const router = useRouter();
 
-  const [selected, setSelected] = useState(`${product.colors[0]}`);
   const [selectedSize, setSelectedSize] = useState(`${product.sizes[0]}`);
+  const [selectedColor, setSelectedColor] = useState(`${product.colors[0]}`);
   const [qty, setQty] = useState(1);
 
-  const cartProduct = {
-    id: product.id,
-    name: product.name,
-    price: product.price,
-    src: Object.values(product.images)[0],
-  };
+  const { addToCart } = useCartStore();
+
+  
 
   const handleAddToCart = async () => {
-    const res = await addItemToCart(cartProduct);
-    if (res.success) {
-      router.push("/cart");
-    }
-    alert(`${res.message} ${product.name}`);
-    console.log(res.cartItems);
+    addToCart({
+      ...product,
+      quantity: qty,
+      selectedSize,
+      selectedColor,
+    });
+
+    toast.success('added to cart')
+    router.push('/cart')
   };
+
+  const handleBuyNow = ()=>{
+    addToCart({
+      ...product,
+      quantity: qty,
+      selectedSize,
+      selectedColor,
+    });
+    router.push('/checkout')
+  }
 
   return (
     <div className="pr-0 md:pr-12">
@@ -50,15 +62,18 @@ const RightDetails = ({ product }: {product: productType}) => {
 
       {/* Colors Area */}
 
-      <h4 className="pt-5">Color: {selected}</h4>
+      <h4 className="pt-5">Color: {selectedColor}</h4>
 
       <div className="mt-5">
         <div className="flex gap-4 items-center">
           {product?.colors.map((color, index) => (
-            <div key={index} className="flex gap-2 items-center cursor-pointer capitalize">
+            <div
+              key={index}
+              className="flex gap-2 items-center cursor-pointer capitalize"
+            >
               <Checkbox
-                checked={selected === color}
-                onCheckedChange={() => setSelected(color)}
+                checked={selectedColor === color}
+                onCheckedChange={() => setSelectedColor(color)}
                 id={color}
                 name={color}
               />
@@ -114,9 +129,10 @@ const RightDetails = ({ product }: {product: productType}) => {
       {/* Buy now button */}
       <div className="flex">
         <Button
+          onClick={handleBuyNow}
           variant={"outline"}
           disabled={product.instock ? false : true}
-          className={"w-full mt-3"}
+          className={"w-full mt-3 cursor-pointer"}
         >
           Buy Now
         </Button>

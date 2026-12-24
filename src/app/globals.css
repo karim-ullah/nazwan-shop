@@ -6,7 +6,7 @@
 
 @layer utilities {
   .wrapper {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-10;
   }
   .flex-start {
     @apply flex justify-start items-center ;
@@ -35,16 +35,9 @@
   .h4-banner {
     @apply text-xs font-medium font-inter uppercase; 
   }
-  h3 {
-    @apply font-normal font-cormorantGaramond text-5xl text-foreground;
-  }
-  h5 {
-    @apply text-[16px] font-medium font-inter;
-  }
+ 
 
-  p {
-    @apply text-[16px] font-normal font-inter text-[#6B625A]
-  }
+  
 
 }
 
@@ -171,4 +164,15 @@
   html {
     @apply font-inter; 
   } 
+
+  p {
+    @apply text-sm leading-5 font-normal font-inter text-[#6B625A]
+  }
+
+   h3 {
+    @apply font-medium font-cormorantGaramond text-4xl text-foreground;
+  }
+  h5 {
+    @apply text-[16px] font-medium font-inter;
+  }
 }

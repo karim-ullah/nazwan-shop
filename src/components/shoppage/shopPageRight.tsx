@@ -1,4 +1,4 @@
-import { products } from "@/lib/products";
+import { productsType } from "@/types";
 import ProductCard from "../shared/productCard/ProductCard";
 
 import {
@@ -10,7 +10,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const ShopPageRight = () => {
+const ShopPageRight = ({products}: {products: productsType}) => {
+  console.log('products:', products)
   const items = [
     { label: "Sort by: Recommended", value: null },
     { label: "Apple", value: "apple" },
@@ -40,8 +41,8 @@ const ShopPageRight = () => {
         </Select>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 my-8">
-        {products.map((product, index) => (
-          <ProductCard key={index} product={product} />
+        {products.map((product) => (
+          <ProductCard key={product.id} product={product} />
         ))}
       </div>
     </div>

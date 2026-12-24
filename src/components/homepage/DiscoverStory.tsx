@@ -4,7 +4,7 @@ import { ArrowRightIcon } from "lucide-react";
 import GifPackImg from "@/assets/gift-pack.png";
 const DiscoverStory = () => {
   return (
-    <section className="bg-[#FFF0DB] flex-between gap-6 my-8 px-12">
+    <section className="bg-[#FFF0DB] flex-between gap-6 my-8 px-12 hidden md:block">
       {/* left */}
       <div className="w-[20%]">
         <Image width="auto" height="auto" src={GifPackImg} alt="Image" />
@@ -15,7 +15,7 @@ const DiscoverStory = () => {
       <div className="w-[80%] flex-around gap-28">
         <div>
           <h4 className="h4-banner">The Nazwan Way</h4>
-          <h3 className="font-normal font-cormorantGaramond text-3xl">
+          <h3 className="font-normal font-inter text-2xl">
             More than what you wear. A way of being.
           </h3>
           <p>

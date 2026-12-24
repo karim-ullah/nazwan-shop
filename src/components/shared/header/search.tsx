@@ -7,8 +7,8 @@ import { SearchIcon } from "lucide-react";
 
 const Search = () => {
   return (
-    <div>
-      <InputGroup className="w-full lg:w-[400px] h-11 bg-[#F3EEE4] rounded-md px-2">
+    <div className="min-w-0 w-full">
+      <InputGroup className="h-11 w-full min-w-0 rounded-md bg-[#F3EEE4] px-2 lg:w-[400px]">
         <InputGroupInput
           className="input:placeholder:font-inter font-regular text-sm"
           placeholder="Search products and more..."

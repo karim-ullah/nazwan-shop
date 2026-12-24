@@ -1,6 +1,4 @@
-import DiscoverStory from "@/components/homepage/DiscoverStory";
 import HeroCarousel from "@/components/homepage/hero/heroBanner";
-import Panjabi from "@/components/homepage/CollectionBannerOne";
 import TopCategories from "@/components/homepage/TopCategoires";
 import CollectionBannerOne from "@/components/homepage/CollectionBannerOne";
 import CollectionsOne from "@/components/homepage/products/CollectionsOne";
@@ -15,12 +13,13 @@ export const metadata = {
 };
 
 export default function Home() {
+  
   return (
     <div className="min-h-screen">
 
       <HeroCarousel  />
       <TopCategories />
-      <DiscoverStory />
+      {/* <DiscoverStory /> */}
       <CollectionBannerOne/>
       <CollectionsOne/>
       <CollectionBannerTwo/>

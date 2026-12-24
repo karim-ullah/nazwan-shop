@@ -10,7 +10,11 @@ import Hero2 from "@/assets/hero-2.jpg";
 const HeroCarousel = () => {
   const heroImages = [Hero1, Hero2];
   return (
-    <Carousel className="bg-gray-200 w-full mt-6 mb-8">
+    <Carousel opts={{
+      align: "start",
+      loop: true,
+      
+    }} className="bg-gray-200 w-full mt-6 mb-8">
       <CarouselContent>
         {heroImages.map((image, index) => (
           <CarouselItem key={index}>
@@ -21,8 +25,8 @@ const HeroCarousel = () => {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="left-2" />
-      <CarouselNext className="right-2" />
+      <CarouselPrevious className="left-2 bg-orange-500! text-white! hover:bg-red-600! cursor-pointer" />
+      <CarouselNext className="right-2 bg-orange-500! text-white! hover:bg-red-600! cursor-pointer" />
     </Carousel>
   );
 };
