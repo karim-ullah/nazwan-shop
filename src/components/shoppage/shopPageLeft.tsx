@@ -1,40 +1,44 @@
 "use client";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
-import { useState } from "react";
-const ShopPageLeft = () => {
+type CategoryProps = {
+  category: string;
+  setCategory: (value: string) => void;
+  clearFilters: () => void;
+};
+
+const ShopPageLeft = ({ category, setCategory, clearFilters }: CategoryProps) => {
   const categories = [
-    "All Essentilas",
+    "",
     "Panjabi",
     "Jubba",
     "Attar",
     "Tupi",
     "Watches",
   ];
-  const [checked, setChecked] = useState(false);
   return (
-    <div className="hidden md:block">
+    <div className="min-w-0">
       <div>
         <div className="flex-between pb-5">
           <span className="text-lg font-inter font-medium">Filter by</span>
-          <p>Clear all</p>
+          <button className="cursor-pointer" type="button" onClick={clearFilters}>Clear all</button>
         </div>
         <div className="border-t border-b py-5">
           <span className="text-lg font-inter font-medium">Category</span>
           <FieldSet className="mt-5">
             <FieldGroup className="gap-3">
-              {categories.map((category, index) => (
-                <Field key={index} orientation={"horizontal"}>
+              {categories.map((option) => (
+                <Field key={option} orientation={"horizontal"}>
                   <Checkbox
-                    id="finder-pref-9k2-hard-disks-ljj-checkbox"
-                    name="finder-pref-9k2-hard-disks-ljj-checkbox"
-                    defaultChecked
+                    id={`category-${option}`}
+                    checked={category === option}
+                    onCheckedChange={(checked) => setCategory(checked ? option : "")}
                   />
                   <FieldLabel
-                    htmlFor="finder-pref-9k2-hard-disks-ljj-checkbox"
+                    htmlFor={`category-${option}`}
                     className="font-normal"
                   >
-                    {category}
+                    {option || "All Essentials"}
                   </FieldLabel>
                 </Field>
               ))}
@@ -42,10 +46,6 @@ const ShopPageLeft = () => {
           </FieldSet>
         </div>
       </div>
-
-      <div></div>
-      <div></div>
-      <div></div>
     </div>
   );
 };

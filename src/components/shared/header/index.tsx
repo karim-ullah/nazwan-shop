@@ -10,11 +10,11 @@ const Header = () => {
   const navItems = [
     { label: "Home", href: "/" },
     { label: "Shop", href: "/shop" },
-    { label: "Panjabi", href: "/panjabi" },
-    { label: "Jubba", href: "/jubba" },
-    { label: "Attar", href: "/attar" },
-    { label: "Tupi", href: "/tupi" },
-    { label: "Essentials", href: "/essentials" },
+    { label: "Panjabi", href: "/shop?category=Panjabi" },
+    { label: "Jubba", href: "/shop?category=Jubba" },
+    { label: "Attar", href: "/shop?category=Attar" },
+    { label: "Tupi", href: "/shop?category=Tupi" },
+    { label: "Essentials", href: "/shop?category=Essentials" },
   ];
   return (
     <header className="w-full border-b py-3">

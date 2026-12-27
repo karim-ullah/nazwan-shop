@@ -16,13 +16,13 @@ const CartItemProductCard = ({ cartItem }: { cartItem: cartItemType }) => {
           <Image
             src={Object.values(cartItem.images)[0]}
             fill
-            alt={cartItem.name}
+            alt={cartItem.title}
             className="object-cover"
           />
         </div>
         <div className="flex min-w-0 flex-1 flex-col items-start py-1">
           <div className="min-w-0 w-full">
-            <h5 className="break-words line-clamp-1">{cartItem.name}</h5>
+            <h5 className="break-words line-clamp-1">{cartItem.title}</h5>
             <p className="mt-1 break-words">
               {cartItem.selectedColor} / Size: {cartItem.selectedSize}
             </p>
@@ -45,14 +45,14 @@ const CartItemProductCard = ({ cartItem }: { cartItem: cartItemType }) => {
         <div>
           <div
             role="group"
-            aria-label={`Change quantity for ${cartItem.name}`}
+            aria-label={`Change quantity for ${cartItem.title}`}
             className="flex min-h-11 items-center justify-center gap-3 rounded-md border px-3 sm:gap-4"
           >
             <button
               type="button"
               onClick={() => updateQuantity(cartItem, -1)}
               disabled={cartItem.quantity <= 1}
-              aria-label={`Decrease quantity of ${cartItem.name}`}
+              aria-label={`Decrease quantity of ${cartItem.title}`}
               className="flex size-6 cursor-pointer items-center justify-center"
             >
               <MinusIcon aria-hidden="true" />
@@ -61,7 +61,7 @@ const CartItemProductCard = ({ cartItem }: { cartItem: cartItemType }) => {
             <button
               type="button"
               onClick={() => updateQuantity(cartItem, 1)}
-              aria-label={`Increase quantity of ${cartItem.name}`}
+              aria-label={`Increase quantity of ${cartItem.title}`}
               className="flex size-6 cursor-pointer items-center justify-center"
             >
               <PlusIcon aria-hidden="true" />

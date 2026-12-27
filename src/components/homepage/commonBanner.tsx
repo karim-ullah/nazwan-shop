@@ -3,7 +3,15 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-const CommonBanner = ({ src, subHeading, heading, paragraph, href }) => {
+type BannerProps = {
+  src: import("next/image").ImageProps["src"];
+  subHeading: string;
+  heading: string;
+  paragraph: string;
+  href: string;
+};
+
+const CommonBanner = ({ src, subHeading, heading, paragraph, href }: BannerProps) => {
   return (
     <section className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-[#F2EBDF]">
       <div className="relative min-h-[280px] md:min-h-full">
@@ -20,7 +28,7 @@ const CommonBanner = ({ src, subHeading, heading, paragraph, href }) => {
         <h1 className="h1-semi-bold">{heading}</h1>
         <p className="mb-8 uppercase">{paragraph}</p>
         <Link href={href}>
-          <Button className={'space-x-2'}>Explore Collections <ArrowRight/></Button>
+          <Button className={'space-x-2 cursor-pointer'}>Explore Collections <ArrowRight/></Button>
         </Link>
       </div>
     </section>

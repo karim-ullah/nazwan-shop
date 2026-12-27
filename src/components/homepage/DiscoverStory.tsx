@@ -7,7 +7,7 @@ const DiscoverStory = () => {
     <section className="bg-[#FFF0DB] flex-between gap-6 my-8 px-12 hidden md:block">
       {/* left */}
       <div className="w-[20%]">
-        <Image width="auto" height="auto" src={GifPackImg} alt="Image" />
+        <Image src={GifPackImg} alt="Gift pack" className="h-auto w-full" />
       </div>
 
       {/* Right */}

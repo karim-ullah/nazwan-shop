@@ -1,7 +1,7 @@
 import Footer from "@/components/shared/footer";
 import Header from "@/components/shared/header";
 
-const Layout = ({ children }: any) => {
+const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="flex flex-col h-screen">
       <Header />

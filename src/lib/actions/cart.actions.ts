@@ -31,7 +31,12 @@ export const addItemToCart = async (
     };
   }
 
-  const updateCart = [...cartItems, { ...product }];
+  const updateCart = [...cartItems, {
+    ...product,
+    quantity: qty,
+    selectedSize: product.sizes[0] ?? "",
+    selectedColor: product.colors[0] ?? "",
+  }];
 
   // console.log(updateCart);
 

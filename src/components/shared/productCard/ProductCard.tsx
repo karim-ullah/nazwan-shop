@@ -1,22 +1,40 @@
-import { productType } from "@/types";
+"use client";
+
+import type { productType } from "@/types";
+import { useState } from "react";
 import { BangladeshiTakaIcon, StarIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 const ProductCard = ({ product }: {product: productType}) => {
-  console.log('product from rq:', product)
-  const price = Number(product.price)
+  const price = Number(product.price);
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const imageSrc = Array.isArray(product.images)
+    ? product.images
+        .map((src) => (typeof src === "string" ? src.trim() : ""))
+        .find((src) =>
+          (src.startsWith("/") && !src.startsWith("//")) ||
+          (/^https?:\/\//i.test(src) && URL.canParse(src))
+        )
+    : undefined;
   return (
     <Link href={`/products/${product.id}`}>
       <div className="cursor-pointer group overflow-hidden">
         <div className="relative overflow-hidden min-w-[310px] min-h-[340px]">
-          <Image
-            src={product.images?.[0]}
-            fill
-            priority
-            className="object-cover transition-transform ease-in-out duration-500 group-hover:scale-105"
-            alt={product.title}
-          />
+          {imageSrc && imageSrc !== failedSrc ? (
+            <Image
+              src={imageSrc}
+              fill
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 100vw"
+              className="object-cover transition-transform ease-in-out duration-500 group-hover:scale-105"
+              alt={product.title || "Product image"}
+              onError={() => setFailedSrc(imageSrc)}
+            />
+          ) : (
+            <div className="absolute inset-0 grid place-items-center bg-muted text-muted-foreground">
+              Image unavailable
+            </div>
+          )}
         </div>
         <div className="mt-4">
           <h5 className="mb-2">{product.title}</h5>

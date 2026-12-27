@@ -1,14 +1,17 @@
-import { productsType } from "@/types";
 import ShopPageLeft from "./shopPageLeft";
-import ShopPageRight from "./shopPageRight";
+import ShopPageRight, { type ResultsProps } from "./shopPageRight";
 
-const ShopPageBody = ({products}: {products: productsType}) => {
-    return ( 
-        <div className="grid grid-cols-1 md:grid-cols-[20%_80%] gap-5 my-10">
-            <ShopPageLeft/>
-            <ShopPageRight products = {products}/>
-        </div>
-     );
-}
- 
+type ShopPageBodyProps = ResultsProps & {
+  category: string;
+  setCategory: (value: string) => void;
+  clearFilters: () => void;
+};
+
+const ShopPageBody = ({ category, setCategory, clearFilters, ...results }: ShopPageBodyProps) => (
+  <div className="grid grid-cols-1 md:grid-cols-[1fr_4fr] gap-5 my-10">
+    <ShopPageLeft category={category} setCategory={setCategory} clearFilters={clearFilters} />
+    <ShopPageRight {...results} />
+  </div>
+);
+
 export default ShopPageBody;

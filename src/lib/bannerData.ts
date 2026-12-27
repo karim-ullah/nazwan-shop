@@ -8,7 +8,7 @@ export const bannerOneData = {
   subHeading: "Nazwan Collections/01",
   heading: "Panjabi",
   paragraph: "TIMELESS COTTON. THOUGHTFUL PAIRINGS.",
-  href: "/",
+  href: "/shop?category=Panjabi",
 };
 
 export const bannerTwoData = {
@@ -16,7 +16,7 @@ export const bannerTwoData = {
   subHeading: "Nazwan Collections/02",
   heading: "Jubba",
   paragraph: "QUIET ELEGANCE FOR EVERY DAY.",
-  href: "/",
+  href: "/shop?category=Jubba",
 };
 
 export const bannerThreeData = {
@@ -24,7 +24,7 @@ export const bannerThreeData = {
   subHeading: "Nazwan Collections/03",
   heading: "Attar",
   paragraph: "DISCOVER YOUR SIGNATURE SCENT.",
-  href: "/",
+  href: "/shop?category=Attar",
 };
 
 export const bannerFourData = {
@@ -32,6 +32,6 @@ export const bannerFourData = {
   subHeading: "Nazwan Collections/04",
   heading: "Tupi",
   paragraph: "SMALL DETAILS. TIMELESS MEANING.",
-  href: "/",
+  href: "/shop?category=Tupi",
 
 }

@@ -1,22 +1,17 @@
-import ShopHeader from "@/components/shoppage/shopHeader";
-import ShopPageBody from "@/components/shoppage/shoppagebody";
-import { getAllProducts } from "@/lib/actions/products/products";
+import ShopPageMain from "@/components/shoppage/shopPageMain";
 
 export const metadata = {
   title: "Shop",
   description: "Welcome to Nazwan Shop",
 };
 
-const ShopPage = async() => {
-  const res = await getAllProducts()
-  const products = res.data
+const ShopPage = async () => {
+
+  
+
   return (
     <section>
-      <ShopHeader />
-
-      <main className="wrapper">
-        <ShopPageBody products={products} />
-      </main>
+      <ShopPageMain/>
     </section>
   );
 };

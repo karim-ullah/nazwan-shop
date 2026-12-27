@@ -12,10 +12,12 @@ import { toast } from "react-toastify";
 
 const RightDetails = ({ product }: { product: productType }) => {
   const router = useRouter();
+  const price = Number(product.price)
 
   const [selectedSize, setSelectedSize] = useState(`${product.sizes[0]}`);
   const [selectedColor, setSelectedColor] = useState(`${product.colors[0]}`);
   const [qty, setQty] = useState(1);
+
 
   const { addToCart } = useCartStore();
 
@@ -45,19 +47,19 @@ const RightDetails = ({ product }: { product: productType }) => {
 
   return (
     <div className="pr-0 md:pr-12">
-      <p className="uppercase">THE SIGNATURE COLLECTION</p>
-      <h3 className="mt-5">{product?.name}</h3>
+      <p className="uppercase">{product.category}</p>
+      <h3 className="mt-5">{product?.title}</h3>
       <span className="text-foreground font-medium text-[28px] font-inter flex items-center my-5">
         <BangladeshiTaka size={20} />
-        {product.instock ? (
-          product?.price.toFixed(2)
-        ) : (
+        {product.stock <= 0 ? (
           <span className="text-sm">Out of Stock</span>
+          
+        ) : (
+          Number.isFinite(price) ? price.toFixed(2) : "0.00"
         )}
       </span>
       <p className="border-b pb-5">
-        Quiet elegance, made for every day. Breathable premium cotton, delicate
-        embroidery and a beautifully tailored regular fit.
+        {product.shortDesccription}
       </p>
 
       {/* Colors Area */}
@@ -93,7 +95,7 @@ const RightDetails = ({ product }: { product: productType }) => {
           <Button
             key={index}
             className={"cursor-pointer capitalize"}
-            variant={`${selectedSize !== size ? "outline" : ""}`}
+            variant={selectedSize === size ? "default" : "outline"}
             onClick={() => setSelectedSize(size)}
           >
             {size}
@@ -121,7 +123,7 @@ const RightDetails = ({ product }: { product: productType }) => {
         <Button
           onClick={handleAddToCart}
           className={"flex-1 cursor-pointer"}
-          disabled={product.instock ? false : true}
+          disabled={product.stock <=0 ? true : false}
         >
           Add To Cart
         </Button>
@@ -131,7 +133,7 @@ const RightDetails = ({ product }: { product: productType }) => {
         <Button
           onClick={handleBuyNow}
           variant={"outline"}
-          disabled={product.instock ? false : true}
+          disabled={product.stock <=0 ? true : false}
           className={"w-full mt-3 cursor-pointer"}
         >
           Buy Now
@@ -142,7 +144,7 @@ const RightDetails = ({ product }: { product: productType }) => {
         <p className="flex items-center gap-2 font-inter font-medium mt-3">
           {" "}
           <span className="w-2 h-2 bg-primary rounded-full"></span>
-          {product.instock ? "In stock - ready to ship" : "Out of Stock"}
+          {product.stock <=0 ? "Out of Stock" : "In stock - ready to ship"}
         </p>
         <p className="my-1">
           Delivery in 2–4 business days · Cash on delivery available
