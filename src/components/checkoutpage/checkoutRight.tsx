@@ -1,5 +1,5 @@
 import { cartItemsType } from "@/types";
-import CartProductList from "../cartPage/cartProductList";
+import CheckoutProductList from "./checkoutProductList";
 
 const CheckoutRight = ({ cartItems }: { cartItems: cartItemsType }) => {
   const totalPrice = cartItems.reduce(
@@ -22,7 +22,7 @@ const CheckoutRight = ({ cartItems }: { cartItems: cartItemsType }) => {
       >
         Order Summary
       </h2>
-      <CartProductList cartItems={cartItems} />
+      <CheckoutProductList cartItems={cartItems} />
       <div className="mt-6 flex items-start justify-between gap-4">
         <p>Subtotal ({totalQuantity} items)</p>
         <h5 className="shrink-0">{totalPrice.toFixed(2)}</h5>

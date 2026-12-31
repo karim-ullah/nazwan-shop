@@ -1,14 +1,27 @@
+"use client";
+
 import { cartItemsType } from "@/types";
 import { Button } from "../ui/button";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 
 const CartOrderSummary = ({ cartItems }: { cartItems: cartItemsType }) => {
+  const router = useRouter();
+
   const totalPrice = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0,
   );
+  const totalQty = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
-  const totalQty = cartItems.reduce((acc, item) => acc + item.quantity,0)
+  const handleCheckout = () => {
+    if (!(totalQty > 0)) {
+      toast.warning("Please add product to cart first");
+      return;
+    }
+
+    router.push("/checkout");
+  };
 
   return (
     <div className="bg-[#F3EEE4] p-8 rounded-2xl">
@@ -30,11 +43,13 @@ const CartOrderSummary = ({ cartItems }: { cartItems: cartItemsType }) => {
 
       <p className="text-sm! mb-6">Taxes included. No hidden charges.</p>
 
-      <Link href={"/checkout"}>
-        <Button className={"w-full cursor-pointer"}>
-          Continue to checkout
-        </Button>
-      </Link>
+      <Button
+        type="button"
+        className="w-full cursor-pointer"
+        onClick={handleCheckout}
+      >
+        Continue to checkout
+      </Button>
     </div>
   );
 };

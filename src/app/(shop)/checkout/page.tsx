@@ -4,9 +4,28 @@ import CheckoutLeft from "@/components/checkoutpage/checkoutleft";
 import CheckoutRight from "@/components/checkoutpage/checkoutRight";
 import useCartStore from "@/stores/cartStore";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useSyncExternalStore } from "react";
+import { toast } from "react-toastify";
 
 const CheckoutPage = () => {
-  const { cart } = useCartStore();
+  const router = useRouter();
+  // The server cannot read the cart saved in localStorage.
+  const cart = useSyncExternalStore(
+    useCartStore.subscribe,
+    () => useCartStore.getState().cart,
+    () => null,
+  );
+  const hasItems = cart?.some((item) => item.quantity > 0);
+
+  useEffect(() => {
+    if (hasItems === false) {
+      toast.warning("Please add product to cart first", { toastId: "empty-cart" });
+      router.replace("/cart");
+    }
+  }, [hasItems, router]);
+
+  if (!cart || !hasItems) return null;
 
   return (
     <div className="wrapper py-5 sm:py-8 lg:py-10">
