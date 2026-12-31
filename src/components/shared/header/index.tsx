@@ -4,7 +4,7 @@ import Link from "next/link";
 import Logo from "@/../public/logo.png";
 import UserFavCart from "./userFavCart";
 import Search from "./search";
-import NavMenu from "./navItems";
+import NavMenu, { MobileNavMenu } from "./navItems";
 
 const Header = () => {
   const navItems = [
@@ -38,15 +38,12 @@ const Header = () => {
           <div className="order-3 min-w-0 basis-full sm:order-2 sm:flex-1 sm:basis-auto lg:flex-none">
             <Search />
           </div>
-          {/* user, favorites, cart */}
-          <div className="order-2 shrink-0 sm:order-3">
+          <div className="order-2 flex shrink-0 items-center sm:order-3">
             <UserFavCart />
+            <MobileNavMenu navItems={navItems} />
           </div>
         </div>
-        <div>
-          {/* navigation */}
-          <NavMenu navItems={navItems} />
-        </div>
+        <NavMenu navItems={navItems} />
       </div>
     </header>
   );

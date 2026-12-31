@@ -17,7 +17,7 @@ const ShopPageLeft = ({ category, setCategory, clearFilters }: CategoryProps) =>
     "Watches",
   ];
   return (
-    <div className="min-w-0">
+    <div className="min-w-0 hidden md:block">
       <div>
         <div className="flex-between pb-5">
           <span className="text-lg font-inter font-medium">Filter by</span>

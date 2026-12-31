@@ -34,7 +34,7 @@ const ShopPageRight = ({
 
   return (
     <div>
-      <div className="flex flex-wrap justify-between gap-3">
+      <div className="flex justify-between items-center gap-3">
         <input
           type="search"
           aria-label="Search products"
